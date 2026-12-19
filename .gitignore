@@ -1,0 +1,11 @@
+build/
+dist/
+__pycache__/
+*.pyc
+*.o
+*.d
+*.debug
+*.lha
+src/r9200_abi_gen.c
+src/r9200_abi_gen.h
+.DS_Store

@@ -1,0 +1,82 @@
+Short:        mesa.library (GLES 3.0) via Warp3D for Radeon 9200
+Author:       stefan.reinauer@coreboot.org (Stefan Reinauer)
+Uploader:     stefan.reinauer@coreboot.org (Stefan Reinauer)
+Type:         util/libs
+Version:      [VERSION]
+Requires:     AmigaOS 4.1 Final Edition, Radeon 9200 (Warp3D)
+Architecture: ppc-amigaos
+
+amigaos4-radeon9200gl for AmigaOS 4
+===================================
+
+amigaos4-radeon9200gl provides a native mesa.library (v1.2 ABI) for
+AmigaOS 4.1 Final Edition on PowerPC systems with an ATI Radeon 9200
+(RV280 / R200) graphics card, such as the Mac mini G4.
+
+While the official Mesa 26.1.5 port targets Gallium/RadeonSI on
+RadeonHD and RadeonRX cards, amigaos4-radeon9200gl pairs a GLES 3.0 /
+OpenGL 3.3 frontend with AmigaOS 4's built-in Warp3D.library V5
+(W3D_R200.library) and a coherent CPU rasterizer fallback. This lets
+modern wgpu/egui ports such as PdfCraft, WordCraft, GridCraft,
+DeckCraft, and DesignCraft run on legacy Radeon 9200 hardware.
+
+
+Archive Contents
+----------------
+
+- Libs/mesa.library
+  Native PowerPC AmigaOS 4 shared library implementing the frozen
+  mesa.library v1.2 ABI (1,315 MesaIFace slots + MesaGetProcAddress).
+  Built without C-runtime dependencies so it works with both
+  clib4.library and newlib.library applications.
+
+- r9200_gltest
+  Native Workbench GLES 3.0 smoke test that verifies library loading,
+  Warp3D R200 initialization, and basic rendering.
+
+- README.md
+  Project documentation.
+
+- LICENSE
+  MIT license text.
+
+
+Installation
+------------
+
+1. Back up any existing LIBS:mesa.library if present.
+
+2. Copy Libs/mesa.library to:
+
+       LIBS:mesa.library
+
+3. Ensure clib4.library 2.5 or newer is installed in LIBS: when
+   running the Craft office suite.
+
+4. Run r9200_gltest from Shell to verify mesa.library opens and
+   renders cleanly on your Radeon 9200.
+
+
+Environment Variables
+---------------------
+
+Set via SetEnv (or save in ENVARC:):
+
+- MESA_R9200_DEBUG=1
+  Log context creation, Warp3D initialization, and shader
+  classification to serial debug output and T:mesa_r9200.log.
+
+- MESA_R9200_SW=1
+  Force pure CPU software rendering + WritePixelArray presentation
+  (bypasses Warp3D).
+
+- MESA_R9200_NO_SRGB=1
+  Skip linear <-> sRGB LUT conversion for additional speed.
+
+
+Source Code
+-----------
+
+Project source, screenshots, and issue tracker:
+
+       https://github.com/reinauer/amigaos4-radeon9200gl

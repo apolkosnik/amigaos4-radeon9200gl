@@ -1,0 +1,31 @@
+name: Radeon9200GL
+description: mesa.library (GLES 3.0) via Warp3D for Radeon 9200
+version: [VERSION]
+author: Stefan Reinauer
+submitter: Stefan Reinauer
+email: stefan.reinauer@coreboot.org
+url: https://github.com/reinauer/amigaos4-radeon9200gl
+category: library/graphics
+replaces: library/graphics/radeon9200gl.lha
+requirements: AmigaOS 4.1 Final Edition, Radeon 9200 (Warp3D)
+license: MIT
+minosversion: 4.1
+distribute: yes
+passphrase: [PASSPHRASE]
+hend:
+amigaos4-radeon9200gl provides a native mesa.library (v1.2 ABI) for
+AmigaOS 4.1 Final Edition systems equipped with an ATI Radeon 9200
+(RV280 / R200) graphics card, such as the PowerPC Mac mini G4.
+
+It implements a hybrid OpenGL ES 3.0 / OpenGL 3.3 frontend backed by
+AmigaOS 4's native Warp3D.library V5 (W3D_R200.library) hardware
+acceleration with a coherent CPU rasterizer fallback, enabling modern
+wgpu/egui ports including the ArtCraft office suite (DesignCraft,
+PdfCraft, DeckCraft, GridCraft, WordCraft) to run on Radeon 9200
+hardware.
+
+This archive contains Libs/mesa.library, the r9200_gltest verification
+tool, and installation documentation.
+
+Source code and release notes:
+https://github.com/reinauer/amigaos4-radeon9200gl/releases
