@@ -6,7 +6,6 @@ submitter: Stefan Reinauer
 email: stefan.reinauer@coreboot.org
 url: https://github.com/reinauer/amigaos4-radeon9200gl
 category: library/graphics
-replaces: library/graphics/radeon9200gl.lha
 requirements: AmigaOS 4.1 Final Edition, Radeon 9200 (Warp3D)
 license: MIT
 minosversion: 4.1

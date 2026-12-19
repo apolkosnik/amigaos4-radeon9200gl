@@ -57,7 +57,7 @@ class UploadTests(unittest.TestCase):
         self.assertEqual(transfers[1][2], "ftp://os4depot.net/upload/radeon9200gl_lha.readme")
         readme = transfers[1][1].decode("utf-8")
         self.assertIn("\nversion: 1.2.0\n", readme)
-        self.assertIn("\nreplaces: library/graphics/radeon9200gl.lha\n", readme)
+        self.assertIn("\ncategory: library/graphics\n", readme)
         self.assertIn("\npassphrase: " + self.env["OS4DEPOT_PASSPHRASE"] + "\n", readme)
         self.assertIn("\nhend:\namigaos4-radeon9200gl", readme)
         self.assertNotIn(self.env["OS4DEPOT_PASSPHRASE"], output.getvalue())
